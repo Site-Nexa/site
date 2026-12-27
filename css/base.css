@@ -62,7 +62,7 @@ a { color: var(--color-accent); }
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: max(5vw, 1.25rem);
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
 }
 .section { padding-block: clamp(4rem, 3rem + 4vw, 7rem); }
 .section--soft { background: var(--color-surface-soft); }
