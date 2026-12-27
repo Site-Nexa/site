@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXA Intelligence | Inteligência artificial aplicada aos negócios</title>
+  <meta name="description" content="Diagnóstico, agentes de IA, automação de processos e consultoria para qualquer área do negócio: comercial, atendimento, jurídico, logística, financeiro, RH, marketing e saúde. Soluções viáveis, com custos transparentes. Solicite seu diagnóstico.">
+  <meta name="theme-color" content="#102B3B">
+  <!-- CONFIG: ative quando o domínio estiver definido
+  <link rel="canonical" href="https://SEU-DOMINIO.com.br/">
+  <meta property="og:url" content="https://SEU-DOMINIO.com.br/">
+  <meta property="og:image" content="https://SEU-DOMINIO.com.br/assets/og-image.png">
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NEXA Intelligence">
+  <meta property="og:title" content="NEXA Intelligence | Conectando inteligência a resultados">
+  <meta property="og:description" content="Identificamos onde a IA e a automação fazem sentido para a sua empresa e construímos soluções viáveis para a sua realidade.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/enhance.css">
+  <link rel="stylesheet" href="css/areas.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "NEXA Intelligence",
+    "slogan": "Conectando inteligência a resultados.",
+    "description": "Empresa de tecnologia especializada em inteligência artificial aplicada aos negócios, automação de processos, desenvolvimento de agentes inteligentes e consultoria estratégica."
+  }
+  </script>
+</head>
+<body>
+  <!-- Ícones (sprite SVG reutilizável) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M8 12.5v-2M10.5 12.5v-4M13 12.5v-1"/></symbol>
+      <symbol id="i-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9.5 12h.01M14.5 12h.01M9.5 15h5M2.5 12v2M21.5 12v2"/><circle cx="12" cy="3.5" r=".6"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h4.5a2.5 2.5 0 0 1 2.5 2.5v6M13.5 13l2.5 2.5 2.5-2.5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-6"/><path d="m6 9 5-4 6 3"/></symbol>
+      <symbol id="i-talk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.7 2.6L16 9.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+      <symbol id="i-balance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0L5 7ZM19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14 14.3c.8-.5 1.6-.8 2.5-.8 2.3 0 4 1.5 4.5 4.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-4 3 3 5-6"/><path d="M14 8h4v4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+      <symbol id="i-size" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="8" height="9" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-3.6A8.5 8.5 0 1 1 8 19l-4 1Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-1.8-1-1 .8a3.5 3.5 0 0 1-2-2l.8-1-1-1.8L9 9.5Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13c0-1.5 1-2.5 2.3-2.5S16 11.3 16 13v3"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8v.01"/></symbol>
+      <symbol id="nexa-mark" viewBox="0 0 40 40" fill="none"><path d="M9 30V10l22 20V10" stroke="#087E80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="10" r="4" fill="#F7F8F5"/><circle cx="9" cy="30" r="4" fill="#F7F8F5"/><circle cx="31" cy="30" r="4" fill="#F7F8F5"/><circle cx="31" cy="10" r="4.5" fill="#E9B96B"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="NEXA Intelligence — início">
+        <svg class="brand__mark" aria-hidden="true"><use href="#nexa-mark"/></svg>
+        <span class="brand__name">NEXA<span>Intelligence</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#areas">Áreas</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#investimento">Investimento</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <a class="btn btn--gold btn--sm" data-link="diagnostico" aria-disabled="true">Solicitar diagnóstico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== 1. HOME / APRESENTAÇÃO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__slogan">Conectando inteligência a resultados</p>
+          <h1 id="hero-title">Inteligência artificial aplicada aos desafios reais do seu negócio</h1>
+          <p class="hero__lead">Identificamos onde a IA e a automação fazem sentido para a sua empresa e construímos soluções viáveis para a sua realidade — começando por um diagnóstico.</p>
+          <div class="btn-row">
+            <a class="btn btn--gold" data-link="diagnostico" aria-disabled="true">
+              Solicitar diagnóstico
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost-light" href="#servicos">Conhecer os serviços</a>
+          </div>
+          <p class="pending-note" data-pending-note="diagnostico">Link do formulário de diagnóstico em configuração.</p>
+          <ul class="hero__points">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Diagnóstico antes da solução</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Custos explicados com clareza</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Feito para pequenas e médias empresas</li>
+          </ul>
+        </div>
+
+        <!-- Ilustração: processos e dados conectados até resultados -->
+        <div class="hero__visual" aria-hidden="true">
+          <svg viewBox="0 0 560 500" fill="none">
+            <defs>
+              <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#087E80" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#E9B96B" stop-opacity=".9"/>
+              </linearGradient>
+              <radialGradient id="core" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#087E80" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#087E80" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- anéis -->
+            <circle cx="300" cy="250" r="190" stroke="#F7F8F5" stroke-opacity=".07"/>
+            <circle cx="300" cy="250" r="130" stroke="#F7F8F5" stroke-opacity=".1" stroke-dasharray="3 7"/>
+            <circle cx="300" cy="250" r="120" fill="url(#core)"/>
+            <!-- conexões secundárias -->
+            <g stroke="#F7F8F5" stroke-opacity=".16" stroke-width="1.2">
+              <path d="M90 110 L190 170 L300 250 M90 250 L190 170 M90 250 L190 330 L300 250 M90 390 L190 330 M190 170 L190 330 M300 250 L410 150 M300 250 L410 350 M410 150 L410 350"/>
+            </g>
+            <!-- caminho principal -->
+            <path d="M90 250 L190 170 L300 250 L410 150 L500 210" stroke="url(#hl)" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+            <path class="flow-line" d="M90 250 L190 170 L300 250 L410 150 L500 210" stroke="url(#hl)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M410 350 L500 210" stroke="#E9B96B" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <!-- nós de entrada -->
+            <g fill="#163847" stroke="#F7F8F5" stroke-opacity=".35">
+              <circle cx="90" cy="110" r="9"/><circle cx="90" cy="250" r="10"/><circle cx="90" cy="390" r="9"/>
+              <circle cx="190" cy="170" r="11"/><circle cx="190" cy="330" r="11"/>
+              <circle cx="410" cy="350" r="11"/>
+            </g>
+            <circle cx="410" cy="150" r="12" fill="#087E80"/>
+            <!-- núcleo -->
+            <circle class="pulse" cx="300" cy="250" r="34" fill="#087E80" opacity=".4"/>
+            <circle cx="300" cy="250" r="30" fill="#102B3B" stroke="#087E80" stroke-width="2"/>
+            <path d="M287 262V238l26 24v-24" stroke="#F7F8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- resultado -->
+            <circle class="pulse pulse--2" cx="500" cy="210" r="22" fill="#E9B96B" opacity=".35"/>
+            <circle cx="500" cy="210" r="16" fill="#E9B96B"/>
+            <path d="m493 210 5 5 9-10" stroke="#102B3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="pulse pulse--3" cx="190" cy="170" r="14" fill="#087E80" opacity=".3"/>
+            <!-- rótulos -->
+            <g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#F7F8F5">
+              <rect x="16" y="66" width="104" height="28" rx="14" fill="#163847" stroke="#F7F8F5" stroke-opacity=".15"/>
+              <text x="68" y="85" text-anchor="middle">Processos</text>
+              <rect x="22" y="410" width="80" height="28" rx="14" fill="#163847" stroke="#F7F8F5" stroke-opacity=".15"/>
+              <text x="62" y="429" text-anchor="middle">Dados</text>
+              <rect x="356" y="380" width="112" height="28" rx="14" fill="#163847" stroke="#F7F8F5" stroke-opacity=".15"/>
+              <text x="412" y="399" text-anchor="middle">Automação</text>
+              <rect x="430" y="146" width="112" height="28" rx="14" fill="#E9B96B"/>
+              <text x="486" y="165" text-anchor="middle" fill="#102B3B" font-weight="600">Resultados</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa: áreas de aplicação -->
+    <div class="areas" aria-label="Áreas em que a IA e a automação podem ser aplicadas">
+      <div class="container areas__inner">
+        <span class="areas__label">Onde aplicamos</span>
+        <ul class="areas__list">
+          <li>Comercial e vendas</li><li>Atendimento</li><li>Jurídico</li><li>Logística</li><li>Financeiro</li><li>RH</li><li>Marketing</li><li>Saúde</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===================== 2. SOBRE ===================== -->
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about">
+        <div class="about__text">
+          <p class="kicker">Sobre a NEXA</p>
+          <h2 id="sobre-title">Tecnologia a serviço do seu negócio, não o contrário</h2>
+          <p class="about__statement">A NEXA Intelligence conecta inteligência artificial, automação e estratégia às necessidades reais das empresas.</p>
+          <p>Ajudamos empreendedores, gestores e pequenas e médias empresas a identificar oportunidades de melhoria em processos, produtividade, gestão e tomada de decisão — e a colocar essas oportunidades em prática.</p>
+          <p>Nosso trabalho combina visão de negócio, diagnóstico, consultoria e desenvolvimento de soluções. Antes de propor qualquer tecnologia, entendemos o problema que ela precisa resolver.</p>
+        </div>
+
+        <ul class="principles" aria-label="Nossos princípios">
+          <li class="principle">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+            <div><h3>Diagnóstico antes da solução</h3><p>Primeiro entendemos sua operação; depois recomendamos o que faz sentido.</p></div>
+          </li>
+          <li class="principle">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-balance"/></svg></span>
+            <div><h3>IA só quando ela é a melhor resposta</h3><p>Se uma automação simples resolve melhor, é isso que vamos indicar.</p></div>
+          </li>
+          <li class="principle">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <div><h3>Transparência do começo ao fim</h3><p>Você sabe o que está contratando, o que é recorrente e o que depende do uso.</p></div>
+          </li>
+          <li class="principle">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
+            <div><h3>Proximidade com o cliente</h3><p>Linguagem clara e acompanhamento próximo, sem jargão técnico.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 3. SERVIÇOS ===================== -->
+    <section class="section section--soft" id="servicos" aria-labelledby="servicos-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Serviços</p>
+          <h2 id="servicos-title">Soluções para cada etapa da sua jornada com IA</h2>
+          <p class="section__lead">Do primeiro diagnóstico ao desenvolvimento sob medida, você escolhe por onde começar.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card card--featured">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span class="tag">Ponto de partida</span>
+            <h3>Diagnóstico empresarial com IA</h3>
+            <p>Mapeamos gargalos, oportunidades e onde a inteligência artificial pode, de fato, ajudar a sua empresa.</p>
+            <p class="card__example"><strong>Você recebe:</strong> um retrato do cenário atual e as iniciativas priorizadas.</p>
+          </article>
+          <article class="card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-agent"/></svg></span>
+            <h3>Agentes de inteligência artificial</h3>
+            <p>Agentes personalizados para apoiar atividades do dia a dia, como atendimento, organização de informações e rotinas internas.</p>
+            <p class="card__example"><strong>Exemplo de aplicação:</strong> um assistente que responde dúvidas frequentes com base nas informações da sua empresa.</p>
+          </article>
+          <article class="card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-flow"/></svg></span>
+            <h3>Automação de processos</h3>
+            <p>Integramos ferramentas e sistemas para reduzir tarefas manuais, repetitivas e retrabalho.</p>
+            <p class="card__example"><strong>Exemplo de aplicação:</strong> dados de um formulário que seguem automaticamente para planilhas e avisos à equipe.</p>
+          </article>
+          <article class="card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <h3>Dados e indicadores inteligentes</h3>
+            <p>Organizamos e analisamos suas informações para que as decisões se apoiem em dados, não em suposições.</p>
+            <p class="card__example"><strong>Exemplo de aplicação:</strong> um painel com os indicadores que mais importam para a sua gestão.</p>
+          </article>
+          <article class="card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-talk"/></svg></span>
+            <h3>Consultoria e capacitação em IA</h3>
+            <p>Orientamos a adoção da inteligência artificial e preparamos sua equipe para usá-la com segurança e propósito.</p>
+            <p class="card__example"><strong>Exemplo de aplicação:</strong> encontros práticos para a equipe aplicar IA nas próprias rotinas.</p>
+          </article>
+          <article class="card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>Soluções sob medida</h3>
+            <p>Quando o desafio é único, desenvolvemos uma solução personalizada para os seus objetivos.</p>
+            <p class="card__example"><strong>Como começa:</strong> pelo diagnóstico, para definir escopo, esforço e viabilidade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3b. ÁREAS DE ATUAÇÃO ===================== -->
+    <section class="section" id="areas" aria-labelledby="areas-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Áreas de atuação</p>
+          <h2 id="areas-title">IA e automação para qualquer área do seu negócio</h2>
+          <p class="section__lead">Os serviços da NEXA se aplicam a diferentes áreas e segmentos. Veja exemplos do que pode ser implementado. A solução certa para a sua empresa sai do diagnóstico.</p>
+        </div>
+
+        <div class="areas-grid">
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-grow"/></svg></span>
+            <h3>Comercial e vendas</h3>
+            <p><strong>Exemplo de aplicação:</strong> Qualificação de leads, follow-up automático e diagnóstico do funil de vendas.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-talk"/></svg></span>
+            <h3>Atendimento ao cliente</h3>
+            <p><strong>Exemplo de aplicação:</strong> Agente no WhatsApp e no site que responde dúvidas e encaminha pedidos para a equipe.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-balance"/></svg></span>
+            <h3>Jurídico</h3>
+            <p><strong>Exemplo de aplicação:</strong> Triagem de casos, apoio na preparação de minutas e acompanhamento de prazos para escritórios.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-flow"/></svg></span>
+            <h3>Logística e operações</h3>
+            <p><strong>Exemplo de aplicação:</strong> Controle de estoque, rastreio de entregas e alertas de atraso.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <h3>Financeiro</h3>
+            <p><strong>Exemplo de aplicação:</strong> Conciliação, rotinas de cobrança e relatórios automáticos.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
+            <h3>RH e pessoas</h3>
+            <p><strong>Exemplo de aplicação:</strong> Triagem de currículos, integração de novos funcionários e respostas a dúvidas internas.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3>Marketing</h3>
+            <p><strong>Exemplo de aplicação:</strong> Apoio na criação de conteúdo, análise de campanhas e pesquisa de público.</p>
+          </article>
+          <article class="area-card">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>Saúde e clínicas</h3>
+            <p><strong>Exemplo de aplicação:</strong> Agendamento, confirmação de consultas e atendimento inicial.</p>
+          </article>
+        </div>
+
+        <div class="areas-cta">
+          <p>Não encontrou a sua área? O diagnóstico mostra onde a IA e a automação fazem sentido para a sua operação.</p>
+          <a class="btn btn--primary" data-link="diagnostico" aria-disabled="true">
+            Fazer o diagnóstico
+            <svg aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. COMO FUNCIONA ===================== -->
+    <section class="section" id="como-funciona" aria-labelledby="como-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Como funciona</p>
+          <h2 id="como-title">Um caminho claro, do diagnóstico à solução funcionando</h2>
+          <p class="section__lead">Cada etapa tem um objetivo definido, e você decide se e quando avançar para a próxima.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <h3>Diagnóstico</h3>
+            <p>Você responde ao <a class="text-link" data-link="diagnostico" aria-disabled="true">formulário de diagnóstico</a> e conta como sua empresa funciona hoje.</p>
+          </li>
+          <li class="step">
+            <h3>Análise</h3>
+            <p>Avaliamos processos, gargalos e oportunidades, com apoio de IA e revisão da nossa equipe.</p>
+          </li>
+          <li class="step">
+            <h3>Recomendações e proposta</h3>
+            <p>Apresentamos as iniciativas priorizadas e uma proposta com implantação, suporte e custos de uso separados.</p>
+          </li>
+          <li class="step">
+            <h3>Implantação</h3>
+            <p>Desenhamos, configuramos, desenvolvemos e testamos a solução antes da entrega.</p>
+          </li>
+          <li class="step">
+            <h3>Acompanhamento</h3>
+            <p>Monitoramos, ajustamos e evoluímos a solução conforme o plano contratado.</p>
+            <span class="step__note">Opcional</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 5. MODELO DE INVESTIMENTO ===================== -->
+    <section class="section section--dark" id="investimento" aria-labelledby="invest-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Modelo de investimento</p>
+          <h2 id="invest-title">Você sabe exatamente pelo que está pagando</h2>
+          <p class="section__lead">Toda proposta da NEXA separa o investimento em três partes. Assim, nada se mistura e não há surpresas.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="invest-card">
+            <span class="invest-card__label">Valor do projeto</span>
+            <h3>Implantação</h3>
+            <p>O investimento para construir a solução e colocá-la em funcionamento.</p>
+            <ul>
+              <li>Diagnóstico e desenho da solução</li>
+              <li>Configuração e desenvolvimento</li>
+              <li>Testes e entrega</li>
+            </ul>
+          </article>
+          <article class="invest-card">
+            <span class="invest-card__label">Recorrente e opcional</span>
+            <h3>Manutenção e suporte</h3>
+            <p>Um valor mensal definido conforme o plano escolhido, para manter tudo funcionando bem.</p>
+            <ul>
+              <li>Suporte técnico</li>
+              <li>Correções e monitoramento</li>
+              <li>Melhorias previstas em contrato</li>
+            </ul>
+          </article>
+          <article class="invest-card">
+            <span class="invest-card__label">Variável, conforme o uso</span>
+            <h3>Custos de uso e infraestrutura</h3>
+            <p>Despesas de serviços de terceiros necessários para a solução operar.</p>
+            <ul>
+              <li>Consumo de APIs de inteligência artificial</li>
+              <li>Hospedagem e armazenamento</li>
+              <li>Mensageria e licenças de terceiros</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="invest-note">
+          <strong>Por que separamos assim?</strong>
+          <span>Os custos de serviços de terceiros podem variar conforme a utilização. Mantê-los à parte deixa claro o que é o nosso trabalho, o que é recorrente e o que depende do quanto a solução é usada. Os valores são apresentados na proposta, de acordo com o escopo de cada projeto.</span>
+        </div>
+
+        <div class="modalities">
+          <h3>Formas de contratação</h3>
+          <div class="grid grid--3">
+            <div class="modality">
+              <h4>Serviços padronizados</h4>
+              <p>Agentes e soluções com escopo previamente definido, para começar com mais agilidade.</p>
+            </div>
+            <div class="modality">
+              <h4>Projetos personalizados</h4>
+              <p>Soluções desenvolvidas a partir da necessidade específica da sua empresa.</p>
+            </div>
+            <div class="modality">
+              <h4>Consultoria</h4>
+              <p>Diagnóstico, orientação, capacitação e acompanhamento para a adoção de IA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. BENEFÍCIOS ===================== -->
+    <section class="section" id="beneficios" aria-labelledby="beneficios-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Benefícios</p>
+          <h2 id="beneficios-title">O que muda quando a tecnologia trabalha a favor da sua empresa</h2>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="benefit">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div><h3>Menos tarefas repetitivas</h3><p>Atividades manuais dão lugar a fluxos automáticos, e a equipe ganha tempo para o que exige atenção humana.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <div><h3>Decisões com mais clareza</h3><p>Informações organizadas e indicadores acessíveis para acompanhar o que acontece no negócio.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-size"/></svg></span>
+            <div><h3>Soluções do tamanho da sua empresa</h3><p>Recomendações que consideram sua realidade, seu orçamento e sua capacidade de manutenção.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <div><h3>Investimento previsível</h3><p>Implantação, suporte e custos de uso separados, para você planejar com segurança.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-grow"/></svg></span>
+            <div><h3>Evolução no seu ritmo</h3><p>Comece pelo que traz mais retorno para a operação e amplie as soluções aos poucos.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div><h3>Dados tratados com responsabilidade</h3><p>As informações da sua empresa são tratadas com confidencialidade em todas as etapas.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. FORMULÁRIO DE DIAGNÓSTICO ===================== -->
+    <section class="section section--soft" id="diagnostico" aria-labelledby="diag-title">
+      <div class="container">
+        <div class="diag">
+          <div>
+            <p class="kicker">Diagnóstico</p>
+            <h2 id="diag-title">Descubra onde a IA e a automação podem ajudar a sua empresa</h2>
+            <p>Responda ao <a class="text-link" data-link="diagnostico" aria-disabled="true">formulário de diagnóstico</a> e conte como funciona a sua operação. Com base nas suas respostas, preparamos uma análise com as oportunidades mais adequadas à sua realidade e ao seu orçamento.</p>
+
+            <div class="diag__status">
+              <strong>Como funciona nesta fase</strong>
+              <span>Nosso Agente de Diagnóstico Comercial está em desenvolvimento. Por enquanto, as respostas são analisadas pela nossa equipe, com apoio de ferramentas de IA e revisão humana.</span>
+            </div>
+
+            <div class="btn-row">
+              <!-- O destino deste botão é definido em js/config.js → links.diagnostico -->
+              <a class="btn btn--gold" data-link="diagnostico" aria-disabled="true">
+                Preencher formulário de diagnóstico
+                <svg aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </div>
+            <p class="pending-note" data-pending-note="diagnostico">Link do formulário em configuração.</p>
+            <p class="diag__privacy">O formulário abre em uma nova aba. Suas informações são tratadas com confidencialidade.</p>
+          </div>
+
+          <div>
+            <p class="diag__list-title">O que o diagnóstico pode incluir</p>
+            <ul class="checklist">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Retrato do cenário atual</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gargalos identificados</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Oportunidades de melhoria e iniciativas priorizadas</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Recomendações tecnológicas</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Estimativa de complexidade, esforço e investimento preliminar</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Indicadores para acompanhamento</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Relatório executivo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. CONTATO COMERCIAL ===================== -->
+    <section class="section" id="contato" aria-labelledby="contato-title">
+      <div class="container contact">
+        <div>
+          <p class="kicker">Contato comercial</p>
+          <h2 id="contato-title">Prefere conversar antes?</h2>
+          <p class="section__lead">Fale com a nossa equipe para tirar dúvidas, apresentar um desafio específico ou entender qual serviço faz mais sentido para você.</p>
+        </div>
+
+        <ul class="contact-list">
+          <li class="contact-item">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <div>
+              <p class="contact-item__label">WhatsApp</p>
+              <p class="contact-item__value" data-text="whatsapp">A definir</p>
+            </div>
+            <a class="btn btn--primary btn--sm" data-link="whatsapp" aria-disabled="true">Chamar no WhatsApp</a>
+          </li>
+          <li class="contact-item">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div>
+              <p class="contact-item__label">E-mail</p>
+              <p class="contact-item__value" data-text="email">A definir</p>
+            </div>
+            <a class="btn btn--outline btn--sm" data-link="email" aria-disabled="true">Enviar e-mail</a>
+          </li>
+          <li class="contact-item">
+            <span class="icon-badge"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+            <div>
+              <p class="contact-item__label">LinkedIn</p>
+              <p class="contact-item__value">NEXA Intelligence</p>
+            </div>
+            <a class="btn btn--outline btn--sm" data-link="linkedin" aria-disabled="true">Ver perfil</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 9. PERGUNTAS FREQUENTES ===================== -->
+    <section class="section section--soft" id="perguntas" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker">Perguntas frequentes</p>
+          <h2 id="faq-title">Ficou com alguma dúvida?</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>O que é o diagnóstico da NEXA?</summary>
+            <div class="faq__answer"><p>É uma análise da sua operação feita a partir das respostas ao <a class="text-link" data-link="diagnostico" aria-disabled="true">formulário de diagnóstico</a>. Ela identifica gargalos, oportunidades de melhoria e onde a IA ou a automação podem ajudar, com as iniciativas organizadas por prioridade.</p></div>
+          </details>
+          <details>
+            <summary>Minha empresa é pequena. Faz sentido para mim?</summary>
+            <div class="faq__answer"><p>Sim. Atendemos MEIs, profissionais autônomos e pequenas e médias empresas, e priorizamos soluções viáveis para cada realidade e orçamento.</p></div>
+          </details>
+          <details>
+            <summary>Toda solução precisa usar inteligência artificial?</summary>
+            <div class="faq__answer"><p>Não. Avaliamos se a IA é realmente necessária. Quando uma automação convencional resolve melhor o problema, com menos custo e manutenção, essa é a nossa recomendação.</p></div>
+          </details>
+          <details>
+            <summary>Como é composto o investimento?</summary>
+            <div class="faq__answer"><p>Em três partes: implantação (o projeto em si), manutenção e suporte (opcional e recorrente) e custos de uso e infraestrutura (serviços de terceiros, que variam conforme a utilização). Os valores são apresentados na proposta, de acordo com o escopo.</p></div>
+          </details>
+          <details>
+            <summary>Como as informações da minha empresa são tratadas?</summary>
+            <div class="faq__answer"><p>Com confidencialidade e responsabilidade. Usamos as informações compartilhadas apenas para entender o seu cenário e elaborar as recomendações, e dados pessoais não são reproduzidos nas entregas.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 10. CHAMADA FINAL ===================== -->
+    <section class="section section--dark cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Comece pelo diagnóstico</h2>
+        <p class="section__lead">Entenda onde a tecnologia pode fazer diferença no seu negócio antes de investir.</p>
+        <div class="btn-row">
+          <a class="btn btn--gold" data-link="diagnostico" aria-disabled="true">
+            Solicitar diagnóstico
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost-light" href="#contato">Falar com a equipe</a>
+        </div>
+        <p class="pending-note" data-pending-note="diagnostico">Link do formulário de diagnóstico em configuração.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="#inicio" aria-label="NEXA Intelligence, voltar ao início">
+            <svg class="brand__mark" aria-hidden="true"><use href="#nexa-mark"/></svg>
+            <span class="brand__name">NEXA<span>Intelligence</span></span>
+          </a>
+          <p class="footer__slogan">Conectando inteligência a resultados. IA aplicada, automação e consultoria estratégica para transformar desafios em evolução.</p>
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <h2 id="footer-nav">Navegação</h2>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#investimento">Investimento</a></li>
+            <li><a href="#perguntas">Perguntas frequentes</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-serv">
+          <h2 id="footer-serv">Serviços</h2>
+          <ul>
+            <li><a data-link="diagnostico" aria-disabled="true">Formulário de diagnóstico</a></li>
+            <li><a href="#servicos">Agentes de IA</a></li>
+            <li><a href="#servicos">Automação de processos</a></li>
+            <li><a href="#servicos">Consultoria</a></li>
+            <li><a href="#areas">Áreas de atuação</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Canais</h2>
+          <ul>
+            <li><a data-link="whatsapp" aria-disabled="true">WhatsApp</a></li>
+            <li><a data-link="linkedin" aria-disabled="true">LinkedIn</a></li>
+            <li><a data-link="instagram" aria-disabled="true">Instagram</a></li>
+            <li><a data-link="email" aria-disabled="true">E-mail</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="ano">2026</span> NEXA Intelligence. Todos os direitos reservados.</p>
+        <p>Inteligência artificial aplicada aos negócios.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

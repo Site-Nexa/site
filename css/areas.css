@@ -1,0 +1,23 @@
+/* NEXA Intelligence — áreas de atuação */
+.areas-grid { display: grid; gap: var(--space-3); }
+@media (min-width: 640px) { .areas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .areas-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.area-card {
+  position: relative; display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: 18px;
+  background: var(--color-white); border: 1px solid var(--color-border);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.area-card:hover { transform: translateY(-4px); border-color: var(--color-accent); box-shadow: 0 18px 36px rgba(16, 43, 59, .1); }
+.area-card:hover .icon-badge {
+  background: linear-gradient(145deg, var(--color-accent), var(--color-primary-dark)); color: var(--color-white); border-color: transparent;
+}
+.area-card h3 { margin: 0; font-size: 1.0625rem; }
+.area-card p { margin: 0; font-size: .95rem; color: var(--color-text-muted); }
+.area-card p strong { color: var(--color-primary-dark); font-weight: 600; }
+.areas-cta {
+  margin-top: var(--space-6); padding: var(--space-3) var(--space-4);
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; justify-content: space-between;
+  border-radius: 18px; background: var(--color-surface-soft); border: 1px solid var(--color-border);
+}
+.areas-cta p { margin: 0; max-width: 46em; font-weight: 500; }

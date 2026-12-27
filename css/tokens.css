@@ -1,0 +1,43 @@
+/* NEXA Intelligence — Design tokens
+   Paleta oficial (contextoSite): não alterar sem validação. */
+:root {
+  /* Paleta oficial */
+  --color-primary-dark: #102B3B;   /* azul profundo */
+  --color-accent: #087E80;         /* verde tecnológico */
+  --color-surface-soft: #E1F2ED;   /* verde suave */
+  --color-bg: #F7F8F5;             /* off-white */
+  --color-highlight: #E9B96B;      /* dourado (acento) */
+
+  /* Tons derivados para legibilidade (contraste validado ≥ 4.5:1) */
+  --color-white: #FFFFFF;
+  --color-text: var(--color-primary-dark);
+  --color-text-muted: #4A5D68;          /* sobre off-white: ~6.6:1 */
+  --color-on-dark: #F7F8F5;
+  --color-on-dark-muted: #B9C6CC;       /* sobre azul profundo: ~8.4:1 */
+  --color-accent-hover: #066A6C;
+  --color-border: #D3E3DE;
+  --color-border-dark: rgba(247, 248, 245, 0.14);
+  --color-surface-dark-2: #163847;      /* cartões sobre azul profundo */
+
+  /* Tipografia */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-h3: 1.1875rem;
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --fs-h1: clamp(2.1rem, 1.3rem + 3.4vw, 3.4rem);
+
+  /* Espaçamento e forma */
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem;
+  --space-6: 3rem; --space-8: 4rem; --space-12: 6rem;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --container: 1200px;
+  --header-h: 72px;
+
+  --shadow-card: 0 1px 2px rgba(16, 43, 59, .06), 0 8px 24px rgba(16, 43, 59, .06);
+  --transition: 180ms ease;
+}
