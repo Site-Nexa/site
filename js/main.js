@@ -78,7 +78,7 @@
         toggle.focus();
       }
     });
-    var desktop = window.matchMedia('(min-width: 960px)');
+    var desktop = window.matchMedia('(min-width: 1120px)');
     var onChange = function (e) { if (e.matches) setOpen(false); };
     if (desktop.addEventListener) desktop.addEventListener('change', onChange);
   }
